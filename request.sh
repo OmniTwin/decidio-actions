@@ -6,7 +6,7 @@
 # Inputs arrive as environment variables only - never interpolated into this script - and the identity token is masked.
 set -euo pipefail
 # v1.3: this action's version, sent with every request so Decidio can say when a newer one is available.
-ACTION_VERSION="1.4.0"
+ACTION_VERSION="1.4.1"
 fail() { echo "::error title=Decidio::$1" >&2; exit 1; }
 api="${DECIDIO_API_URL%/}"
 env_name="${DECIDIO_ENVIRONMENT:-}"
@@ -66,7 +66,11 @@ if [[ "$status" == "200" && ( "$decision" == "route" || "$decision" == "proceed"
   if [[ "$decision" == "proceed" ]]; then
     echo "::notice title=Decidio::$env_name needs no approval - Decidio starts the deploy ($ref)"
   else
-    echo "::notice title=Decidio::Asked - a teammate approves $env_name in Decidio, then Decidio starts the deploy ($ref)"
+    if [[ "$(field nobody)" == "true" ]]; then
+      echo "::notice title=Decidio::Asked, but nobody can approve $env_name in Decidio yet. The request says what your workspace's owner can do ($ref)"
+    else
+      echo "::notice title=Decidio::Asked - a teammate approves $env_name in Decidio, then Decidio starts the deploy ($ref)"
+    fi
   fi
   [[ "$(field existing)" == "true" ]] && echo "An approval request for this commit was already open - that one stands."
   # v1.3: the run's summary says where the approval is waiting, linked to its record (Decidio's own page only) - and by whom it's asked.

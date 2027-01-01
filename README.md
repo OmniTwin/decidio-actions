@@ -1,11 +1,15 @@
 # Decidio deploy approvals
 
-A deploy waits until a teammate approves it in [Decidio](https://decidioai.com), Slack or on their phone. Then Decidio starts
-the deploy, and the deploy proves the approval (once, for this commit and environment) before anything runs.
+A deploy waits until a teammate approves it in Slack, Microsoft Teams, the [Decidio](https://decidioai.com) phone app or on the
+web. Then Decidio starts the deploy, and the deploy proves the approval (once, for this commit and environment) before anything
+runs. A High-risk deploy is approved in Decidio only, never with a button in Slack or Teams.
 
 No secret is stored in your repository: the action uses the job's own GitHub OIDC token (`permissions: id-token: write`).
 
 ## Before you start
+
+You need a Decidio account, from https://decidioai.com. Also listed as DecidioAI in the App Store and Google Play. Decidio isn't
+available in the EU, the UK or mainland China.
 
 In Decidio, open **Connect → GitHub approvals** (https://app.decidioai.com/connect/github) and follow the four steps: install the
 Decidio GitHub App, link your GitHub account, choose the repository, and add the two workflow files below. The page fills them
@@ -32,7 +36,7 @@ jobs:
   ask:
     runs-on: ubuntu-latest
     steps:
-      - uses: OmniTwin/decidio-actions@<full commit sha> # v1.0.0
+      - uses: OmniTwin/decidio-actions@<full commit sha> # v1.4.1
         with:
           step: request
           environment: production
@@ -61,7 +65,7 @@ jobs:
     environment: production
     steps:
       - id: decidio
-        uses: OmniTwin/decidio-actions@<full commit sha> # v1.0.0
+        uses: OmniTwin/decidio-actions@<full commit sha> # v1.4.1
         with:
           step: verify
           decision: ${{ inputs.decidio }}

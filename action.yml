@@ -1,5 +1,5 @@
 name: Decidio deploy approvals
-description: A deploy waits until a teammate approves it in Decidio, Slack or on their phone - then Decidio starts it, and the deploy proves the approval once.
+description: Hold a deploy until a teammate approves it in Slack, Teams, on the web or on their phone. Then Decidio starts it.
 author: Decidio
 branding:
   icon: user-check
